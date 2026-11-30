@@ -31,7 +31,7 @@
 ## 快速开始
 
 ```sh
-mcpp new hash --template mcpplibs.mwrap.mbedtls@3.6.8
+mcpp new hash --template mcpplibs.mwrap.mbedtls@3.6.8.1
 cd hash
 mcpp run
 ```
@@ -40,7 +40,7 @@ mcpp run
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.mbedtls = "3.6.8"
+mcpplibs.mwrap.mbedtls = "3.6.8.1"
 ```
 
 ```cpp
