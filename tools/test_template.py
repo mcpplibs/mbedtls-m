@@ -31,6 +31,12 @@ def main():
         package = home / "registry/data/xpkgs" / (namespace + "-x-" + name) / version / (name + "-" + version)
         shutil.copytree(root, package, ignore=shutil.ignore_patterns(
             ".git", "target", ".mcpp", ".xlings", ".candidate-index", "__pycache__", "mcpp.lock", "compile_commands.json", "mcpp-2026.*"))
+        # What an install records beside the source: mcpp 2026.11.27.1 reads the
+        # resolution to know which package (and version) the directory is.
+        (package.parent / ".xlings-resolution.json").write_text(
+            json.dumps({"deps": [], "package": namespace + ":" + name + "@" + version}) + "\n")
+        (package.parent / ".xpkg-install.json").write_text(
+            json.dumps({"os": "", "version": version, "xlings_version": "", "registered": 0, "revision": 0}) + "\n")
         index = home / "indices/mcpplibs/pkgs/mwrap"
         index.mkdir(parents=True)
         entry = '{url="https://example.invalid/candidate.tar.gz",sha256="fixture"}'
