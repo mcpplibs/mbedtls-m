@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/md5.h>
 
-export module mcpplibs.mwrap.mbedtls:md5;
+export module mcpplibs.mwrap.mbedtls.md5;
 
 export {
 using ::mbedtls_md5_context;

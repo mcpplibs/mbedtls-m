@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/sha512.h>
 
-export module mcpplibs.mwrap.mbedtls:sha512;
+export module mcpplibs.mwrap.mbedtls.sha512;
 
 export {
 using ::mbedtls_sha512_context;

@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/md.h>
 
-export module mcpplibs.mwrap.mbedtls:md;
+export module mcpplibs.mwrap.mbedtls.md;
 
 export using ::mbedtls_md_info_t;
 

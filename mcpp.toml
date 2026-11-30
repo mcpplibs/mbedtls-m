@@ -2,8 +2,8 @@
 [package]
 namespace   = "mcpplibs.mwrap"
 name        = "mbedtls"
-version     = "3.6.8"
-description = "Mbed TLS 3.6.8 hashes as C++ modules for mcpp (import mcpplibs.mwrap.mbedtls;): SHA-1, SHA-224/256, SHA-384/512, SHA-3, MD5, the generic message-digest and HMAC API, over compat.mbedtls"
+version     = "3.6.8.1"
+description = "Mbed TLS 3.6.8 hashes as C++ modules for mcpp (import mcpplibs.mwrap.mbedtls; or one sub-module, mcpplibs.mwrap.mbedtls.sha256): SHA-1, SHA-224/256, SHA-384/512, SHA-3, MD5, the generic message-digest and HMAC API, over compat.mbedtls"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
 repo        = "https://github.com/mcpplibs/mbedtls-m"
