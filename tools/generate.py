@@ -60,7 +60,7 @@ def render(module, header, what, types, functions, opaque, enums):
     out.append("module;")
     out.append(f"#include <{header}>")
     out.append("")
-    out.append(f"export module mcpplibs.mwrap.mbedtls:{module};")
+    out.append(f"export module mcpplibs.mwrap.mbedtls.{module};")
     out.append("")
     for name in opaque:
         out.append(f"export using ::{name};")

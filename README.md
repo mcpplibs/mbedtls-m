@@ -32,7 +32,7 @@ built once; the modules only declare its interface.
 ## Getting started
 
 ```sh
-mcpp new hash --template mcpplibs.mwrap.mbedtls@3.6.8
+mcpp new hash --template mcpplibs.mwrap.mbedtls@3.6.8.1
 cd hash
 mcpp run
 ```
@@ -42,7 +42,7 @@ that streaming gives the same SHA-256.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.mbedtls = "3.6.8"
+mcpplibs.mwrap.mbedtls = "3.6.8.1"
 ```
 
 ```cpp

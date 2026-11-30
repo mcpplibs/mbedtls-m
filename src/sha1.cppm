@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/sha1.h>
 
-export module mcpplibs.mwrap.mbedtls:sha1;
+export module mcpplibs.mwrap.mbedtls.sha1;
 
 export {
 using ::mbedtls_sha1_context;

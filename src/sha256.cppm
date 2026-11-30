@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/sha256.h>
 
-export module mcpplibs.mwrap.mbedtls:sha256;
+export module mcpplibs.mwrap.mbedtls.sha256;
 
 export {
 using ::mbedtls_sha256_context;

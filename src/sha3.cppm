@@ -10,7 +10,7 @@
 module;
 #include <mbedtls/sha3.h>
 
-export module mcpplibs.mwrap.mbedtls:sha3;
+export module mcpplibs.mwrap.mbedtls.sha3;
 
 export {
 using enum mbedtls_sha3_id;
