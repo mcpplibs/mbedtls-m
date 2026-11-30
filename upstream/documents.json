@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/v3.6.8.tar.gz",
+  "pruning": "Nothing of Mbed TLS is vendored: the library is compat.mbedtls 3.6.8's, from the same tag. Its README and license are retained here. tools/generate.py reads the headers of the compat.mbedtls package mcpp resolved, so the export list is audited against the library that is linked.",
+  "documents": [
+    {
+      "path": "upstream/mbedtls/README.md",
+      "source": "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/README.md",
+      "sha256": "6ea15aafaf9765a730b651eeb5376bf54b646c5ee5fcc6b7c80d6d0d209a3fb4"
+    },
+    {
+      "path": "upstream/mbedtls/LICENSE",
+      "source": "https://github.com/Mbed-TLS/mbedtls/blob/v3.6.8/LICENSE",
+      "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    }
+  ]
+}

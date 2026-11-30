@@ -1,0 +1,41 @@
+# Module wrapper; upstream API preserved. Policy: mcpp-index/docs/mwrap.md.
+[package]
+namespace   = "mcpplibs.mwrap"
+name        = "mbedtls"
+version     = "3.6.8"
+description = "Mbed TLS 3.6.8 hashes as C++ modules for mcpp (import mcpplibs.mwrap.mbedtls;): SHA-1, SHA-224/256, SHA-384/512, SHA-3, MD5, the generic message-digest and HMAC API, over compat.mbedtls"
+license     = "Apache-2.0"
+authors     = ["mcpp-community"]
+repo        = "https://github.com/mcpplibs/mbedtls-m"
+platforms   = ["linux", "macos", "windows"]
+
+[targets.mbedtls]
+kind = "lib"
+
+[build]
+sources = ["src/*.cppm"]
+
+[dependencies]
+compat.mbedtls = "3.6.8"
+
+[test]
+discover = ["tests/*.cpp"]
+
+[package.metadata.mwrap]
+upstream-version = "3.6.8"
+
+[[runtime.deploy]]
+from = "LICENSE"
+to   = "licenses/mbedtls"
+
+[[runtime.deploy]]
+from = "NOTICE"
+to   = "licenses/mbedtls"
+
+[[runtime.deploy]]
+from = "upstream/mbedtls/README.md"
+to   = "licenses/mbedtls/upstream/mbedtls"
+
+[[runtime.deploy]]
+from = "upstream/mbedtls/LICENSE"
+to   = "licenses/mbedtls/upstream/mbedtls"

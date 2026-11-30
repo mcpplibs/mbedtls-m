@@ -1,0 +1,54 @@
+// {{project.name}}: Mbed TLS hashes through import mcpplibs.mwrap.mbedtls. The
+// functions and types are Mbed TLS's own names.
+import std;
+import mcpplibs.mwrap.mbedtls;
+
+namespace {
+
+std::string hex(const unsigned char* bytes, std::size_t n)
+{
+    std::string out;
+    for (std::size_t i = 0; i < n; ++i) out += std::format("{:02x}", bytes[i]);
+    return out;
+}
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    std::string text = "Mbed TLS hashes through a C++ module";
+    if (argc > 1) {
+        std::ifstream file(argv[1], std::ios::binary);
+        text.assign(std::istreambuf_iterator<char>(file), {});
+    }
+
+    // One call each.
+    unsigned char sha256[32] = {}, sha512[64] = {};
+    const auto* bytes = reinterpret_cast<const unsigned char*>(text.data());
+    if (mbedtls_sha256(bytes, text.size(), sha256, 0) != 0 || mbedtls_sha512(bytes, text.size(), sha512, 0) != 0) {
+        std::println("hash failed");
+        return 1;
+    }
+
+    // The same SHA-256, streamed in 64-byte pieces.
+    mbedtls_sha256_context ctx;
+    mbedtls_sha256_init(&ctx);
+    bool ok = mbedtls_sha256_starts(&ctx, 0) == 0;
+    for (std::size_t at = 0; ok && at < text.size(); at += 64)
+        ok = mbedtls_sha256_update(&ctx, bytes + at, std::min<std::size_t>(64, text.size() - at)) == 0;
+    unsigned char streamed[32] = {};
+    ok = ok && mbedtls_sha256_finish(&ctx, streamed) == 0;
+    mbedtls_sha256_free(&ctx);
+    ok = ok && std::equal(streamed, streamed + 32, sha256);
+
+    // HMAC-SHA-256 under a key.
+    unsigned char mac[32] = {};
+    const unsigned char key[] = "mcpp";
+    ok = ok && mbedtls_md_hmac(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), key, 4, bytes, text.size(), mac) == 0;
+
+    std::println("{} bytes", text.size());
+    std::println("SHA-256     {}", hex(sha256, 32));
+    std::println("SHA-512     {}", hex(sha512, 64));
+    std::println("HMAC-SHA256 {}", hex(mac, 32));
+    return ok ? 0 : 1;
+}

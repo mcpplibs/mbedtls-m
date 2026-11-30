@@ -1,0 +1,13 @@
+mbedtls-m: C++ module wrapper
+Copyright (c) 2026 mcpp-community contributors
+
+The wrapper contributions are licensed under the Apache License, Version 2.0.
+Upstream code, copied interfaces and dependencies retain their original
+licenses and copyright notices. Mbed TLS is distributed under a dual
+Apache-2.0 OR GPL-2.0-or-later license:
+
+  Copyright (C) 2006-2015, ARM Limited, All Rights Reserved
+
+Its original README and license are retained in upstream/mbedtls/. The library
+itself is provided by compat.mbedtls from the same release. Provenance and
+checksums are recorded in upstream/documents.json.
