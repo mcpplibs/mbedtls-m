@@ -10,7 +10,7 @@ concurrency:
   group: templates-${{ github.ref }}
   cancel-in-progress: true
 env:
-  MCPP_VERSION: "2026.11.27.1"
+  MCPP_VERSION: "2026.11.5.1"
 jobs:
   templates:
     runs-on: ubuntu-24.04
