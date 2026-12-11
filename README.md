@@ -1,3 +1,5 @@
+> **This repository has moved.** It is maintained in [mcpplibs/mwrap](https://github.com/mcpplibs/mwrap/tree/main/modules/mbedtls) as the `mbedtls` feature (`import mcpplibs.mwrap.mbedtls;`). This repository and its published packages stay as they are and get no new releases.
+
 # mbedtls
 
 > Mbed TLS hashes through C++23 modules: SHA-1, SHA-2, SHA-3, MD5, HMAC — import, don't include.
