@@ -1,4 +1,5 @@
-> **This repository has moved.** It is maintained in [mcpplibs/mwrap](https://github.com/mcpplibs/mwrap/tree/main/modules/mbedtls) as the `mbedtls` feature (`import mcpplibs.mwrap.mbedtls;`). This repository and its published packages stay as they are and get no new releases.
+> [!WARNING]
+> This repository has moved to [mcpplibs/mwrap](https://github.com/mcpplibs/mwrap), where [`mbedtls`](https://github.com/mcpplibs/mwrap/tree/main/modules/mbedtls) is maintained; it gets no new releases.
 
 # mbedtls
 
